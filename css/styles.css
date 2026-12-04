@@ -176,7 +176,14 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  outline: none;
+  border-radius: 16px;
+}
+
+.theme-toggle:focus-visible,
+.btn:focus-visible,
+.social-btn:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 3px;
 }
 
 .toggle-track {
@@ -420,13 +427,14 @@ body.dark-mode .sun-icon {
    ========================================================================== */
 .pillars-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
 }
 
 .pillar-card {
   background: var(--bg-surface);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-subtle);
   border-radius: 16px;
   padding: 24px;
@@ -465,6 +473,130 @@ body.dark-mode .sun-icon {
   font-size: 0.9rem;
   color: var(--text-secondary);
   line-height: 1.6;
+}
+
+/* ==========================================================================
+   Selected Architecture (Case Studies)
+   ========================================================================== */
+.case-studies-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.case-card {
+  background: var(--bg-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.case-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.case-card--rd {
+  border-style: dashed;
+  border-color: var(--border-strong);
+}
+
+.case-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 10px;
+}
+
+.case-index {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--brand-accent);
+  background: var(--brand-accent-glow);
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.case-domain {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+}
+
+.case-title {
+  font-size: 1.15rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.case-spec {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 12px 18px;
+  margin-bottom: 20px;
+}
+
+.case-spec dt {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding-top: 3px;
+}
+
+.case-spec dd {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.case-spec dd.case-outcome {
+  color: var(--text-primary);
+  font-weight: 500;
+  padding-left: 12px;
+  border-left: 2px solid var(--status-emerald);
+}
+
+.case-spec code {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.case-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.case-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  padding: 4px 10px;
 }
 
 /* ==========================================================================
@@ -562,6 +694,27 @@ body.dark-mode .sun-icon {
 
   .social-links {
     justify-content: center;
+  }
+
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .case-card {
+    padding: 22px 18px;
+  }
+
+  .case-spec {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .case-spec dt {
+    margin-top: 8px;
+  }
+
+  .case-spec dt:first-child {
+    margin-top: 0;
   }
 
   .footer-content {
